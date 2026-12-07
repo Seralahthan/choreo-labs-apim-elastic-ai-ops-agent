@@ -1,6 +1,6 @@
 # Ask Your API Analytics: an AI ops agent over Choreo API Manager analytics
 
-Companion repo for the blog post **"Ask Your API Analytics: An AI Agent, Governed by Choreo Labs"** (link to be added).
+Companion repo for the blog post **"Ask Your API Analytics: An AI Agent, Traced by Choreo Agent Manager"** (link to be added).
 
 It builds an AI agent that answers operational questions about your APIs ("When did the Payments errors start and stop?") straight from the gateway's analytics, and exports a trace of every answer to Choreo Agent Manager.
 
