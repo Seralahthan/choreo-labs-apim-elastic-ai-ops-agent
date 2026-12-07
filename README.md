@@ -1,15 +1,17 @@
-# Ask Your API Analytics: an AI ops agent over WSO2 API Manager analytics
+# Ask Your API Analytics: an AI ops agent over Choreo API Manager analytics
 
-Companion repo for the blog post **"Ask Your API Analytics: An AI Agent, Governed by WSO2"** (link to be added).
+Companion repo for the blog post **"Ask Your API Analytics: An AI Agent, Governed by Choreo Labs"** (link to be added).
 
-It builds an AI agent that answers operational questions about your APIs ("When did the Payments errors start and stop?") straight from the gateway's analytics, and exports a trace of every answer to WSO2 Agent Manager.
+It builds an AI agent that answers operational questions about your APIs ("When did the Payments errors start and stop?") straight from the gateway's analytics, and exports a trace of every answer to Choreo Agent Manager.
+
+Choreo Labs was called WSO2 until November 2026 (Choreo API Manager and Choreo Agent Manager were WSO2 API Manager and WSO2 Agent Manager). Registry addresses, GitHub repos and image names still say `wso2`; use them as shown.
 
 ```
-WSO2 API Manager 4.7.0 -> apim_metrics.log -> Filebeat -> Logstash -> Elasticsearch
+Choreo API Manager 4.7.0 -> apim_metrics.log -> Filebeat -> Logstash -> Elasticsearch
                                                                           ^
                                     Kibana Agent Builder (agent + 7 ES|QL tools)
                                                                           |
-                                         OTLP traces -> WSO2 Agent Manager (external agent)
+                                         OTLP traces -> Choreo Agent Manager (external agent)
 ```
 
 ## What's in here
@@ -34,7 +36,7 @@ elastic-agent/testset.txt the ten questions used to check the agent
 - Docker with around 8 GB of memory for this compose file (it used about 6.3 GB in testing; Agent Manager needs its own k3d cluster on top)
 - Python 3.10+ (scripts use the standard library only)
 - An Anthropic API key, or edit `elastic-agent/inference.py` for another Elastic inference provider
-- For the tracing part: WSO2 Agent Manager 2026.11.0, which needs a WSO2 subscription to pull from `registry.wso2.com`, plus `k3d`, `kubectl`, `helm`, `gh` and bash 4.4 or newer (on macOS: `brew install bash`)
+- For the tracing part: Choreo Agent Manager 2026.11.0, which needs a Choreo Labs subscription to pull from `registry.wso2.com`, plus `k3d`, `kubectl`, `helm`, `gh` and bash 4.4 or newer (on macOS: `brew install bash`)
 - Free host ports: 9200, 5601, 9443, 8243, 8280 and 18080 for this compose file; 6550, 8080, 8443, 10082, 11080, 11082, 11085, 19080 and 19443 for Agent Manager
 
 Check all of this in one go. Run it with `bash`, the same way the Agent Manager installer runs, so it checks the bash the installer will use. It only reads, changes nothing, and exits 0 when you're ready:
@@ -110,7 +112,7 @@ Open Kibana at http://localhost:5601, go to Agent Chat, pick "APIM Ops Agent" an
 python3 elastic-agent/converse.py anthropic-sonnet-5-5 "When did the Payments 5xx errors start and stop?"
 ```
 
-## Step 4: Install WSO2 Agent Manager 2026.11.0
+## Step 4: Install Choreo Agent Manager 2026.11.0
 
 This can run while the traffic generator is running. Download the release assets and verify them:
 
@@ -129,7 +131,7 @@ helm repo update
 Run the installer with bash 4.4 or newer. macOS's built-in `/bin/bash` is 3.2 and stops at step 7 with `unbound variable`; after `brew install bash`, make sure `bash --version` shows 5.x:
 
 ```bash
-AMP_REGISTRY_USERNAME=<your WSO2 email> bash k3d-install-subscription.sh --project wso2-agent-manager --version 2026.11.0
+AMP_REGISTRY_USERNAME=<your subscription email> bash k3d-install-subscription.sh --project wso2-agent-manager --version 2026.11.0
 ```
 
 It prompts for your registry password (hidden), takes 15 to 20 minutes, and creates a k3d cluster called `amp-local`. If a step fails, fix the cause and run it again; it resumes where it stopped.
@@ -153,7 +155,7 @@ $IP host.k3d.internal" --dry-run=client -o yaml | kubectl patch cm coredns -n ku
 }
 ```
 
-## Step 5: Send the traces to WSO2 Agent Manager
+## Step 5: Send the traces to Choreo Agent Manager
 
 1. In the Agent Manager Console: **Add Agent → Externally-Hosted Agent**, give it a name, and copy the API key from the Setup Agent panel (it is shown only once).
 2. Put the key in `stack.secrets` as `AMP_AGENT_API_KEY`.
@@ -204,4 +206,4 @@ Then uncomment the `generate_title.js` mount in `docker-compose.yml` and recreat
 
 ## License
 
-Apache License 2.0. Kibana, Elasticsearch and WSO2 products are under their own licenses; this repo contains configuration and scripts only.
+Apache License 2.0. Kibana, Elasticsearch and Choreo Labs products are under their own licenses; this repo contains configuration and scripts only.
